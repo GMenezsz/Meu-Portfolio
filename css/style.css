@@ -2,21 +2,21 @@
    TOKENS — tema claro (padrão)
    ============================================ */
 :root {
-    --bg: #f6f7f9;
+    --bg: #f2f7f7;
     --bg-alt: #ffffff;
     --bg-card: #ffffff;
-    --bg-card-hover: #fbfbfd;
-    --bg-chip: #f0f1f5;
-    --border: #e4e7ec;
-    --border-hover: #cdd3dd;
-    --text: #12151b;
-    --text-dim: #5b6472;
-    --text-faint: #8a93a1;
-    --accent: #4f46e5;
-    --accent-strong: #4338ca;
-    --accent-soft: rgba(79, 70, 229, 0.08);
-    --accent-rgb: 79, 70, 229;
-    --status: #16a34a;
+    --bg-card-hover: #f8fcfc;
+    --bg-chip: #e6f0f0;
+    --border: #d5e3e3;
+    --border-hover: #b3cccc;
+    --text: #10201f;
+    --text-dim: #4a6060;
+    --text-faint: #667c7c;
+    --accent: #0f5c63;
+    --accent-strong: #0a4349;
+    --accent-soft: rgba(15, 92, 99, 0.09);
+    --accent-rgb: 15, 92, 99;
+    --status: #0f9d73;
 
     --site-calc: #3b82f6;
     --site-finance: #a855f7;
@@ -41,6 +41,8 @@
     --safe-bottom: env(safe-area-inset-bottom, 0px);
     --safe-left: env(safe-area-inset-left, 0px);
 
+    --accent-2: #0f5c63;
+    --on-accent: #ffffff;
     color-scheme: light;
 }
 
@@ -48,25 +50,27 @@
    TOKENS — tema escuro
    ============================================ */
 [data-theme="dark"] {
-    --bg: #0b0d12;
-    --bg-alt: #11141b;
-    --bg-card: #161a22;
-    --bg-card-hover: #1b202a;
-    --bg-chip: #1c212b;
-    --border: #262c37;
-    --border-hover: #37404f;
-    --text: #eef1f6;
-    --text-dim: #9aa3b2;
-    --text-faint: #67707e;
-    --accent: #818cf8;
-    --accent-strong: #a5b4fc;
-    --accent-soft: rgba(129, 140, 248, 0.14);
-    --accent-rgb: 129, 140, 248;
-    --status: #4ade80;
+    --bg: #0f0c16;
+    --bg-alt: #151120;
+    --bg-card: #1a1527;
+    --bg-card-hover: #211b31;
+    --bg-chip: #231d35;
+    --border: #2f2745;
+    --border-hover: #43395f;
+    --text: #efecf7;
+    --text-dim: #aaa3c0;
+    --text-faint: #8077a0;
+    --accent: #a78bfa;
+    --accent-strong: #c4b5fd;
+    --accent-soft: rgba(167, 139, 250, 0.14);
+    --accent-rgb: 167, 139, 250;
+    --status: #a78bfa;
 
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
     --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
 
+    --accent-2: #a78bfa;
+    --on-accent: #140d2b;
     color-scheme: dark;
 }
 
@@ -157,7 +161,7 @@ button { font: inherit; }
    perdendo a cor até ficar na cor normal do texto à esquerda. */
 .hero-name,
 .logo {
-    background-image: linear-gradient(to right, var(--text) 0%, var(--text) 35%, var(--accent) 100%);
+    background-image: linear-gradient(to right, var(--text) 0%, var(--text) 30%, var(--accent) 70%, var(--accent-2) 100%);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
@@ -167,9 +171,11 @@ button { font: inherit; }
 /* No tema claro o gradiente some: texto normal, sólido. */
 [data-theme="light"] .hero-name,
 [data-theme="light"] .logo {
-    background-image: none;
-    color: var(--text);
-    -webkit-text-fill-color: var(--text);
+    background-image: linear-gradient(100deg, #082a2e 0%, #0f5c63 48%, #239099 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
 }
 
 /* ============================================
@@ -178,7 +184,7 @@ button { font: inherit; }
 .header {
     position: fixed;
     top: 0; left: 0; width: 100%;
-    background: rgba(246, 247, 249, 0.82);
+    background: rgba(242, 247, 247, 0.85);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
@@ -188,7 +194,7 @@ button { font: inherit; }
 }
 
 [data-theme="dark"] .header {
-    background: rgba(11, 13, 18, 0.78);
+    background: rgba(11, 17, 20, 0.8);
 }
 
 [data-theme="light"] .header {
@@ -452,10 +458,15 @@ button { font: inherit; }
 }
 
 /* No tema claro, o status fica em preto (texto e bolinha) em vez de verde */
-[data-theme="light"] .hero-status { color: var(--text); }
-[data-theme="light"] .status-dot {
-    background: var(--text);
-    animation-name: pulse-dot-light;
+.hero-status, [data-theme="light"] .hero-status, [data-theme="dark"] .hero-status { color: var(--accent); }
+.status-dot, [data-theme="light"] .status-dot, [data-theme="dark"] .status-dot {
+    background: var(--accent);
+    animation-name: pulse-dot-accent;
+}
+@keyframes pulse-dot-accent {
+    0% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.45); transform: scale(1); }
+    60% { box-shadow: 0 0 0 10px rgba(var(--accent-rgb), 0); transform: scale(1.25); }
+    100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); transform: scale(1); }
 }
 @keyframes pulse-dot-light {
     0% { box-shadow: 0 0 0 0 rgba(18, 21, 27, 0.4); transform: scale(1); }
@@ -588,7 +599,7 @@ a.meta-item:hover { color: var(--accent); }
 
 .btn-primary {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
 }
 .btn-primary:hover { background: var(--accent-strong); }
 
@@ -1014,7 +1025,8 @@ a.meta-item:hover { color: var(--accent); }
     font-size: 0.8rem;
     color: var(--text-faint);
 }
-.experience-period--current { color: var(--status); font-weight: 600; }
+.experience-period { color: var(--accent); font-weight: 600; }
+.experience-period--current { color: var(--accent); font-weight: 600; }
 
 .experience-role {
     display: block;
@@ -1585,3 +1597,59 @@ a.meta-item:hover { color: var(--accent); }
     body { background: #fff; color: #000; }
     .page { padding: 0; }
 }
+
+
+/* ============================================
+   REESTILIZAÇÃO: verde petróleo (claro) + petróleo/roxo (escuro)
+   ============================================ */
+[data-theme="dark"] body {
+    background:
+        radial-gradient(48rem 26rem at 88% -6%, rgba(167, 139, 250, 0.12), transparent 65%),
+        var(--bg);
+    background-attachment: fixed;
+}
+
+.proj-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 1.25rem;
+}
+.proj {
+    display: flex; flex-direction: column;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.proj .site-body { display: flex; flex-direction: column; flex: 1; }
+.proj .site-name { display: block; margin-bottom: 0.35rem; }
+.proj-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; }
+.proj-btn {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    font-size: 0.85rem; font-weight: 600;
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-alt); color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+.proj-btn:hover { border-color: var(--accent); color: var(--accent); }
+.proj-btn--main { background: var(--accent); border-color: transparent; color: var(--on-accent); }
+.proj-btn--main:hover { background: var(--accent-strong); color: var(--on-accent); }
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.85rem 0 1.1rem; }
+.tag {
+    font-size: 0.74rem; font-weight: 500;
+    padding: 0.15rem 0.6rem; border-radius: 999px;
+    background: var(--bg-chip); color: var(--text-dim);
+    border: 1px solid var(--border);
+}
+.sub-title { font-size: 1rem; font-weight: 600; color: var(--text-dim); margin: 2.4rem 0 1rem; }
+.project-list--grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 1rem;
+}
+.project-item .tags { margin: 0.7rem 0 0; }
