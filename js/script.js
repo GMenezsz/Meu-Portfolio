@@ -140,16 +140,18 @@ document.addEventListener("DOMContentLoaded", () => {
     (function setupTheme() {
         const root = document.documentElement;
         const toggleBtn = document.getElementById("theme-toggle-btn");
-        const STORAGE_KEY = "gm-theme";
+        const STORAGE_KEY = "gm-theme-v2";
 
         function applyTheme(theme) {
             root.setAttribute("data-theme", theme);
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.content = theme === "dark" ? "#0f0c16" : "#f2f7f7";
         }
 
         function getPreferredTheme() {
             const saved = localStorage.getItem(STORAGE_KEY);
             if (saved === "light" || saved === "dark") return saved;
-            return "dark"; // tema padrão do site, até o usuário escolher outro
+            return "light"; // tema padrão do site, até o usuário escolher outro
         }
 
         applyTheme(getPreferredTheme());
