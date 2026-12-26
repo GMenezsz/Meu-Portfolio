@@ -39,10 +39,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // ==========================================================
     // Ordem:
     //   1) o nome "Gabriel Menezes" começa a ser digitado;
-    //   2) 1s depois de o nome ter começado, "Desenvolvedor Backend"
+    //   2) 1s depois de o nome ter começado, o cargo
     //      também começa a digitar (em paralelo);
     //   3) assim que o nome termina de digitar, o texto de status
-    //      ("Disponível para novos projetos") roda uma animação de
+    //      roda uma animação de
     //      descriptografia (letra por letra, com caracteres aleatórios).
     // O restante do card de perfil (avatar, bio, contatos, formação e
     // botões) já fica visível desde o carregamento da página, sem
@@ -60,12 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const roleText = roleEl.textContent.trim();
         const statusText = statusTextEl.textContent.trim();
 
-        if (prefersReducedMotion) {
-            nameEl.textContent = nameText;
-            roleEl.textContent = roleText;
-            statusTextEl.textContent = statusText;
-            return;
-        }
+        if (prefersReducedMotion) return;
 
         nameEl.textContent = "";
         roleEl.textContent = "";
@@ -92,7 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
             statusTextEl.textContent = scrambled(statusText, 0);
         }, 55);
 
-        function decryptStatus(onDone) {
+        function decryptStatus() {
             clearInterval(idleScramble);
             const revealStep = 45; // ms até revelar cada letra correta
             let revealedCount = 0;
@@ -107,7 +102,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     clearInterval(revealTimer);
                     clearInterval(scrambleInterval);
                     statusTextEl.textContent = statusText;
-                    if (onDone) onDone();
                 }
             }, revealStep);
         }
@@ -446,70 +440,4 @@ document.addEventListener("DOMContentLoaded", () => {
         );
         sections.forEach((section) => observer.observe(section));
     }
-
-    // ==========================================================
-    // 6. FILTRO DE PROJETOS (página "Todos os projetos")
-    // ==========================================================
-    (function initProjectFilter() {
-        const toggle = document.getElementById("filter-toggle");
-        const menu = document.getElementById("filter-menu");
-        const label = document.getElementById("filter-label");
-        const items = document.querySelectorAll(".showcase-item[data-category]");
-        if (!toggle || !menu || !label) return;
-
-        const options = Array.from(menu.querySelectorAll(".filter-option"));
-
-        function openMenu() {
-            menu.hidden = false;
-            toggle.setAttribute("aria-expanded", "true");
-        }
-
-        function closeMenu() {
-            menu.hidden = true;
-            toggle.setAttribute("aria-expanded", "false");
-        }
-
-        function applyFilter(value) {
-            items.forEach((item) => {
-                const show = value === "all" || item.dataset.category === value;
-                item.hidden = !show;
-                item.classList.remove("is-entering");
-                if (show && !prefersReducedMotion) {
-                    // reinicia a animação de entrada do card
-                    void item.offsetWidth;
-                    item.classList.add("is-entering");
-                }
-            });
-        }
-
-        toggle.addEventListener("click", () => {
-            if (menu.hidden) openMenu();
-            else closeMenu();
-        });
-
-        options.forEach((opt) => {
-            opt.addEventListener("click", () => {
-                options.forEach((o) => {
-                    const active = o === opt;
-                    o.classList.toggle("is-active", active);
-                    o.setAttribute("aria-checked", active ? "true" : "false");
-                });
-                label.textContent = opt.querySelector("span").textContent;
-                applyFilter(opt.dataset.filter);
-                closeMenu();
-                toggle.focus();
-            });
-        });
-
-        document.addEventListener("click", (e) => {
-            if (!menu.hidden && !e.target.closest("#project-filter")) closeMenu();
-        });
-
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape" && !menu.hidden) {
-                closeMenu();
-                toggle.focus();
-            }
-        });
-    })();
 });
